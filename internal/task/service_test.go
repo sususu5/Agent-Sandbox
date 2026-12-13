@@ -3,6 +3,7 @@ package task
 import (
 	"context"
 	"errors"
+	"math"
 	"sync"
 	"testing"
 	"time"
@@ -67,6 +68,11 @@ func TestService_Submit(t *testing.T) {
 		{
 			name:    "timeout above max rejected",
 			in:      SubmitInput{Command: "echo", TimeoutMs: 60000},
+			wantErr: ErrInvalidTimeout,
+		},
+		{
+			name:    "int64 max timeout rejected without overflow",
+			in:      SubmitInput{Command: "echo", TimeoutMs: math.MaxInt64},
 			wantErr: ErrInvalidTimeout,
 		},
 	}

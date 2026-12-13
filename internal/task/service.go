@@ -48,7 +48,7 @@ func (s *Service) Submit(ctx context.Context, in SubmitInput) (Task, error) {
 	}
 
 	timeout := defaultTimeout
-	if in.TimeoutMs < 0 || time.Duration(in.TimeoutMs)*time.Millisecond > maxTimeout {
+	if in.TimeoutMs < 0 || in.TimeoutMs > maxTimeout.Milliseconds() {
 		return Task{}, ErrInvalidTimeout
 	}
 	if in.TimeoutMs > 0 {
